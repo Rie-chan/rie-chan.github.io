@@ -24,8 +24,14 @@ nav a:hover{color:var(--ink);text-decoration:underline}
 
 .hero{padding:4rem 0 3rem}
 .hero-inner{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
-.avatar{display:block;width:100%;max-width:12rem;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:6px solid var(--gold);background:var(--surface);order:-1}
-@media (min-width:800px){.hero-inner{grid-template-columns:1fr 17rem}.avatar{max-width:none;order:0}}
+
+/* Avatar: always capped so it can never grow huge, even if duplicated by mistake */
+.avatar{display:block;width:100%;max-width:12rem;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:6px solid var(--gold);background:var(--surface);order:-1;justify-self:center}
+@media (min-width:800px){
+  .hero-inner{grid-template-columns:1fr 14rem}
+  .avatar{max-width:14rem;order:0}
+}
+
 .hero h1{font-size:clamp(2rem,7vw,4.5rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 1rem;font-weight:700}
 .hero p.lead{font-size:1.2rem;max-width:42rem;color:var(--muted);margin:0 0 2rem}
 .btns{display:flex;gap:.8rem;flex-wrap:wrap}
